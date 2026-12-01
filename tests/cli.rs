@@ -114,3 +114,47 @@ fn spans_without_operand_exits_2() {
     );
     assert!(out.stdout.is_empty());
 }
+
+#[test]
+fn spans_accepted_after_the_operand_with_stdin() {
+    let out = run_stdin(&["-", "--spans"], "dir src {}");
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(
+        text(&out.stdout),
+        "1:1 Ident(\"dir\")\n1:5 Ident(\"src\")\n1:9 Punct('{')\n1:10 Punct('}')\n"
+    );
+}
+
+#[test]
+fn spans_reads_a_file() {
+    let p = temp_file("spans.sl", "dir src {\n}");
+    let out = bin().arg("--spans").arg(&p).output().unwrap();
+    std::fs::remove_file(&p).ok();
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(
+        text(&out.stdout),
+        "1:1 Ident(\"dir\")\n1:5 Ident(\"src\")\n1:9 Punct('{')\n2:1 Punct('}')\n"
+    );
+}
+
+#[test]
+fn help_after_an_operand_prints_usage_to_stdout() {
+    for flag in ["--help", "-h"] {
+        let out = bin().args(["nonexistent.sl", flag]).output().unwrap();
+        assert_eq!(out.status.code(), Some(0));
+        assert!(text(&out.stdout).contains("usage: schema-lang"));
+        assert!(out.stderr.is_empty());
+    }
+}
+
+#[test]
+fn version_after_an_operand_prints_version_to_stdout() {
+    for flag in ["-V", "--version"] {
+        let out = bin().args(["-", flag]).output().unwrap();
+        assert_eq!(out.status.code(), Some(0));
+        assert_eq!(
+            text(&out.stdout).trim(),
+            format!("schema-lang {}", env!("CARGO_PKG_VERSION"))
+        );
+    }
+}
