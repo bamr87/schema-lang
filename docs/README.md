@@ -17,6 +17,7 @@
 | [`CHANGELOG.md`](../CHANGELOG.md) | Release history: the notable changes in each version, newest first. |
 | [`SECURITY.md`](../SECURITY.md) | Supported versions and how to report a vulnerability privately. |
 | [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) | The standards of behaviour for everyone taking part. |
+| [`SCHEMA.md`](../SCHEMA.md) | Repository root of the SCHEMA blueprint compiler: the Rust crate, its governance documents and the fleet wiring. |
 | [`PRD.md`](../PRD.md) | A Rust DSL and compiler for gitorio/SCHEMA blueprints: parse, type-check and emit SCHEMA.md contracts. |
 
 ### `docs/`

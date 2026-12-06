@@ -4,7 +4,7 @@
 
 Turn the fleet's structural contracts into a real language: a lexer, parser, checker and code generator for SCHEMA blueprints.
 
-**Status:** foundation (phase 1). Part of the [bamr87 fleet](https://github.com/bamr87/bamr87).
+**Status:** phase 1 (lexer and token CLI) shipped; phase 2 (parser and semantic checks) is next — see the [PRD](PRD.md) roadmap. Part of the [bamr87 fleet](https://github.com/bamr87/bamr87).
 
 ## Goals
 
