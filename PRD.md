@@ -12,6 +12,7 @@ Turn the fleet's structural contracts into a real language: a lexer, parser, che
 | --- | --- | --- |
 | 0.1 | 2026-10-28 | Initial requirements and phased roadmap (repo foundation). |
 | 0.2 | 2026-11-16 | Added §1.1 missions (amendment record in docs/amendments/). |
+| 0.3 | 2026-12-06 | Added FR7 (machine-readable output) and FR8 (source-snippet diagnostics with error codes) as planned (deep-dive day 38). |
 
 ## 1.1 Missions
 
@@ -56,6 +57,8 @@ Phases are the build order: an agent picks the earliest unserved requirement fir
 
 - FR3: Recursive-descent parser producing an AST
 - FR4: Semantic checks with span-based diagnostics
+- FR7: Machine-readable output: `--format json` emits tokens (and, once FR3 lands, the AST) as versioned JSON Lines, with lex/parse errors as JSON on stderr ([#24](https://github.com/bamr87/schema-lang/issues/24))
+- FR8: Diagnostics render `file:line:col`, a source snippet with a caret, a stable error code (`SLnnnn`) and optional help text, plain when stderr is not a TTY or `NO_COLOR` is set; the rendering approach is recorded in an ADR ([#25](https://github.com/bamr87/schema-lang/issues/25))
 
 ### 4.3 Phase 3 — Fleet integration
 
@@ -75,14 +78,16 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 
 | ID | Feature | Status | Where | Requirements |
 | --- | --- | --- | --- | --- |
-| [SLANG-001](features/features.yml) | Lexer tokenizing identifiers, strings and punctuation, with spans and errors | shipped | [`Cargo.toml`](Cargo.toml) | FR1 |
+| [SLANG-001](features/features.yml) | Lexer tokenizing identifiers, strings and punctuation, with spans and errors | shipped | [`src/lexer.rs`](src/lexer.rs) | FR1 |
 | [SLANG-002](features/features.yml) | CLI that reads a .schema file and prints tokens | shipped | [`src/main.rs`](src/main.rs) · [`PRD.md`](PRD.md) | FR2 |
 | [SLANG-003](features/features.yml) | Recursive-descent parser producing an AST | planned | [`PRD.md`](PRD.md) | FR3 |
 | [SLANG-004](features/features.yml) | Semantic checks with span-based diagnostics | planned | [`PRD.md`](PRD.md) | FR4 |
 | [SLANG-005](features/features.yml) | Emit SCHEMA.md contracts and gitorio blueprints | planned | [`PRD.md`](PRD.md) | FR5 |
 | [SLANG-006](features/features.yml) | Language server (LSP) for editors | planned | [`PRD.md`](PRD.md) | FR6 |
 | [SLANG-007](features/features.yml) | Standard CI gate | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | NFR1 |
-| [SLANG-008](features/features.yml) | Constitution missions | planned | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [SLANG-008](features/features.yml) | Constitution missions | shipped | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [SLANG-009](features/features.yml) | Machine-readable token and AST output (--format json) | planned | [`PRD.md`](PRD.md) | FR7 |
+| [SLANG-010](features/features.yml) | Source-snippet diagnostics with stable error codes | planned | [`PRD.md`](PRD.md) | FR8 |
 
 **Requirement → feature trace**
 
@@ -96,4 +101,6 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR6 | SLANG-006 |
 | NFR1 | SLANG-007 |
 | MR1 | SLANG-008 |
+| FR7 | SLANG-009 |
+| FR8 | SLANG-010 |
 <!-- features:end -->

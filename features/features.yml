@@ -13,7 +13,7 @@ features:
     status: shipped
     prd: [FR1]
     surface: cli
-    link: Cargo.toml
+    link: src/lexer.rs
     tags: [phase-1]
     date: 2026-10-28
   - id: SLANG-002
@@ -81,8 +81,28 @@ features:
     title: "Constitution missions"
     description: "One direction statement and exactly three numbered missions in constitution §1, with matching README and AGENTS.md taglines linked to that section."
     implemented: true
-    status: planned
+    status: shipped
     prd: [MR1]
     surface: docs
     link: "docs/constitution.md"
     docs: "PRD.md"
+  - id: SLANG-009
+    title: "Machine-readable token and AST output (--format json)"
+    description: "--format json emits tokens (and, once the parser lands, the AST) as versioned JSON Lines, with errors as JSON on stderr, so fleet agents and the hub can consume blueprints without re-implementing the grammar."
+    implemented: false
+    status: planned
+    prd: [FR7]
+    surface: cli
+    docs: PRD.md
+    tags: [phase-2, deep-dive]
+    date: 2026-12-06
+  - id: SLANG-010
+    title: "Source-snippet diagnostics with stable error codes"
+    description: "Diagnostics show file:line:col, a source snippet with a caret, a stable SLnnnn error code and optional help, with plain output when not a TTY or NO_COLOR is set; the diagnostics crate (or no-dependency) choice is recorded in an ADR."
+    implemented: false
+    status: planned
+    prd: [FR8]
+    surface: cli
+    docs: PRD.md
+    tags: [phase-2, deep-dive]
+    date: 2026-12-06
