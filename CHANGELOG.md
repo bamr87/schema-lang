@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. It is written by [release-please](https://github.com/googleapis/release-please) from the Conventional Commit PR titles, and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Do not edit it by hand.
 
+## [0.3.0](https://github.com/bamr87/schema-lang/compare/v0.2.0...v0.3.0) (2026-12-08)
+
+
+### Added
+
+* **cli:** add --spans to print each token with its line:col position ([4128262](https://github.com/bamr87/schema-lang/commit/412826282e2cadef661d7852d64abb7405bf45b0))
+* **cli:** add --spans to print each token with its line:col position ([982447b](https://github.com/bamr87/schema-lang/commit/982447bf1cc6066a55d9a2f231277e5c00399a7c)), closes [#15](https://github.com/bamr87/schema-lang/issues/15)
+
 ## [0.2.0](https://github.com/bamr87/schema-lang/compare/v0.1.0...v0.2.0) (2026-11-18)
 
 
